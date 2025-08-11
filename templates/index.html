@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Calculator</title>
+    <script>
+        function toggleArgs() {
+            const op = document.getElementById("operation").value;
+            const arg2 = document.getElementById("arg2");
+
+            if (op === "pow") {
+                arg2.style.display = "block";
+            } else {
+                arg2.style.display = "none";
+            }
+        }
+    </script>
+</head>
+<body>
+    <h2>Calculator</h2>
+    <form action="/submit" method="post">
+        <label for="operation">Alege operația:</label>
+        <select id="operation" name="operation" onchange="toggleArgs()">
+            <option value="fib">Fibonacci</option>
+            <option value="fact">Factorial</option>
+            <option value="pow">Putere</option>
+        </select><br><br>
+
+        <label>Argument 1:</label>
+        <input type="number" name="arg1" required><br><br>
+
+        <div id="arg2" style="display: none;">
+            <label>Argument 2:</label>
+            <input type="number" name="arg2"><br><br>
+        </div>
+
+        <button type="submit">Trimite</button>
+    </form>
+
+    {% if submitted %}
+    <h3>✅ Cerere trimisă!</h3>
+    <p><b>Operație:</b> {{ operation }}</p>
+    <p><b>Argumente:</b> {{ args }}</p>
+    {% if result %}
+        <p><b>🔢 Rezultat:</b> {{ result }}</p>
+    {% else %}
+        <p>⏳ Așteptăm procesarea...</p>
+    {% endif %}
+{% endif %}
+
+</body>
+</html>
